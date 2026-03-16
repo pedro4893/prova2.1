@@ -7,7 +7,7 @@
     <!-- Font Awesome para ícones -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:wght@400;700&family=Press+Start+2P&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -28,6 +28,10 @@
             --card-bg: #ffffff;
             --shadow: 0 20px 40px rgba(0,0,0,0.1);
             --shadow-hover: 0 30px 50px rgba(0,0,0,0.2);
+            --rpg-primary: #2c1810;
+            --rpg-secondary: #8b5a2b;
+            --rpg-accent: #c49a6c;
+            --rpg-text: #ffd700;
         }
 
         body {
@@ -606,6 +610,204 @@
             background: #f1c40f;
         }
 
+        /* Jogo RPG */
+        .rpg-game {
+            background: linear-gradient(135deg, var(--rpg-primary), #4a2c1a);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            color: var(--rpg-text);
+            font-family: 'Press Start 2P', cursive;
+            position: relative;
+            overflow: hidden;
+            border: 4px solid var(--rpg-secondary);
+            image-rendering: pixelated;
+        }
+
+        .rpg-game::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0,0,0,0.1) 0px,
+                rgba(0,0,0,0.1) 2px,
+                transparent 2px,
+                transparent 4px
+            );
+            pointer-events: none;
+        }
+
+        .rpg-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(0,0,0,0.3);
+            border: 2px solid var(--rpg-secondary);
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .rpg-player-stats {
+            display: flex;
+            gap: 20px;
+        }
+
+        .rpg-stat {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(0,0,0,0.5);
+            padding: 10px 15px;
+            border-radius: 5px;
+            border: 1px solid var(--rpg-secondary);
+        }
+
+        .rpg-stat span {
+            font-size: 0.6em;
+            margin-bottom: 5px;
+            color: var(--rpg-accent);
+        }
+
+        .rpg-stat strong {
+            font-size: 1.2em;
+            color: var(--rpg-text);
+        }
+
+        .rpg-year {
+            font-size: 1.5em;
+            color: var(--rpg-secondary);
+            text-shadow: 2px 2px 0 #000;
+            background: rgba(0,0,0,0.5);
+            padding: 10px 20px;
+            border: 2px solid var(--rpg-secondary);
+        }
+
+        .rpg-scene {
+            background: rgba(0,0,0,0.4);
+            border: 4px solid var(--rpg-secondary);
+            padding: 30px;
+            margin-bottom: 30px;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .rpg-scene-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 10px var(--rpg-secondary));
+        }
+
+        .rpg-scene-text {
+            font-size: 0.9em;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .rpg-choices {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .rpg-choice {
+            background: rgba(0,0,0,0.6);
+            border: 3px solid var(--rpg-secondary);
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.7em;
+            text-align: left;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .rpg-choice:hover {
+            transform: translateY(-5px);
+            border-color: var(--rpg-text);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+
+        .rpg-choice::before {
+            content: '►';
+            position: absolute;
+            left: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--rpg-secondary);
+            transition: left 0.3s ease;
+        }
+
+        .rpg-choice:hover::before {
+            left: 10px;
+        }
+
+        .rpg-choice.correct {
+            border-color: #27ae60;
+            background: rgba(39, 174, 96, 0.2);
+        }
+
+        .rpg-choice.wrong {
+            border-color: #c0392b;
+            background: rgba(192, 57, 43, 0.2);
+        }
+
+        .rpg-choice.disabled {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        .rpg-log {
+            background: rgba(0,0,0,0.5);
+            border: 2px solid var(--rpg-secondary);
+            padding: 20px;
+            margin-top: 30px;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+
+        .rpg-log p {
+            font-size: 0.6em;
+            margin-bottom: 10px;
+            color: var(--rpg-accent);
+            border-left: 3px solid var(--rpg-secondary);
+            padding-left: 10px;
+        }
+
+        .rpg-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .btn-rpg {
+            padding: 15px 40px;
+            border: 3px solid var(--rpg-secondary);
+            background: rgba(0,0,0,0.6);
+            color: var(--rpg-text);
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.7em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-rpg:hover {
+            background: var(--rpg-secondary);
+            color: var(--rpg-primary);
+        }
+
         /* Glossário */
         .glossario-grid {
             display: grid;
@@ -638,136 +840,6 @@
 
         .glossario-item h4 i {
             color: var(--secondary);
-        }
-
-        /* Jogo da Memória */
-        .memory-game {
-            background: var(--card-bg);
-            border-radius: 20px;
-            padding: 40px;
-            box-shadow: var(--shadow);
-        }
-
-        .memory-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 30px;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-
-        .memory-stats {
-            display: flex;
-            gap: 30px;
-            background: var(--secondary-light);
-            padding: 15px 25px;
-            border-radius: 10px;
-        }
-
-        .memory-stat {
-            text-align: center;
-        }
-
-        .memory-stat span {
-            display: block;
-            font-size: 0.9em;
-            color: var(--primary-dark);
-            margin-bottom: 5px;
-        }
-
-        .memory-stat strong {
-            font-size: 1.8em;
-            color: var(--primary);
-        }
-
-        .memory-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-            perspective: 1000px;
-        }
-
-        .memory-card {
-            aspect-ratio: 1;
-            position: relative;
-            cursor: pointer;
-            transform-style: preserve-3d;
-            transition: transform 0.5s ease;
-        }
-
-        .memory-card.flipped {
-            transform: rotateY(180deg);
-        }
-
-        .memory-card.matched {
-            cursor: default;
-        }
-
-        .memory-card.matched .card-front {
-            background: linear-gradient(135deg, #27ae60, #2ecc71);
-        }
-
-        .card-front, .card-back {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            backface-visibility: hidden;
-            border-radius: 15px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2.5em;
-            box-shadow: var(--shadow);
-        }
-
-        .card-back {
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: white;
-            transform: rotateY(0deg);
-        }
-
-        .card-front {
-            background: linear-gradient(135deg, var(--secondary), #f1c40f);
-            color: var(--primary-dark);
-            transform: rotateY(180deg);
-        }
-
-        .memory-controls {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            margin-top: 30px;
-        }
-
-        .btn-memory {
-            padding: 15px 40px;
-            border: none;
-            border-radius: 10px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-size: 1.1em;
-        }
-
-        .btn-memory.reset {
-            background: var(--primary);
-            color: white;
-        }
-
-        .btn-memory.reset:hover {
-            background: var(--primary-light);
-            transform: scale(1.05);
-        }
-
-        .memory-message {
-            text-align: center;
-            font-size: 1.3em;
-            margin-top: 20px;
-            padding: 15px;
-            border-radius: 10px;
-            background: var(--secondary-light);
-            color: var(--primary-dark);
         }
 
         /* Footer */
@@ -834,6 +906,12 @@
                 opacity: 1;
                 transform: translateY(0);
             }
+        }
+
+        @keyframes pixelate {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
         }
 
         /* Botão voltar ao topo */
@@ -909,14 +987,9 @@
                 display: none;
             }
 
-            .memory-grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
-        }
-
-        @media (max-width: 480px) {
-            .memory-grid {
-                grid-template-columns: repeat(2, 1fr);
+            .rpg-header {
+                flex-direction: column;
+                align-items: flex-start;
             }
         }
     </style>
@@ -955,7 +1028,7 @@
                 <li><a href="#cientistas">Cientistas</a></li>
                 <li><a href="#experimento">Experimento</a></li>
                 <li><a href="#quiz">Quiz</a></li>
-                <li><a href="#jogo">Jogo</a></li>
+                <li><a href="#rpg">RPG</a></li>
                 <li><a href="#glossario">Glossário</a></li>
             </ul>
         </div>
@@ -1171,33 +1244,46 @@
             </div>
         </section>
 
-        <!-- Jogo da Memória -->
-        <section id="jogo" class="section">
-            <h2 class="section-title center">🧠 Jogo da Memória</h2>
-            <div class="memory-game">
-                <div class="memory-header">
-                    <h3><i class="fas fa-brain"></i> Combine os pares</h3>
-                    <div class="memory-stats">
-                        <div class="memory-stat">
-                            <span>Movimentos</span>
-                            <strong id="movimentos">0</strong>
+        <!-- Jogo RPG -->
+        <section id="rpg" class="section">
+            <h2 class="section-title center">🎮 RPG: A Jornada Científica</h2>
+            <div class="rpg-game" id="rpgGame">
+                <div class="rpg-header">
+                    <div class="rpg-player-stats">
+                        <div class="rpg-stat">
+                            <span>⚔️ CIENTISTA</span>
+                            <strong id="playerName">Aprendiz</strong>
                         </div>
-                        <div class="memory-stat">
-                            <span>Pares</span>
-                            <strong id="paresEncontrados">0/8</strong>
+                        <div class="rpg-stat">
+                            <span>📊 CONHECIMENTO</span>
+                            <strong id="playerKnowledge">0</strong>
                         </div>
+                        <div class="rpg-stat">
+                            <span>🏆 ACERTOS</span>
+                            <strong id="playerScore">0</strong>
+                        </div>
+                    </div>
+                    <div class="rpg-year" id="rpgYear">400 a.C.</div>
+                </div>
+
+                <div class="rpg-scene" id="rpgScene">
+                    <div class="rpg-scene-icon" id="sceneIcon">🏛️</div>
+                    <div class="rpg-scene-text" id="sceneText">
+                        Bem-vindo, jovem cientista! Sua jornada começa na Grécia Antiga. Aristóteles acaba de propor que a vida pode surgir espontaneamente. O que você fará?
                     </div>
                 </div>
 
-                <div class="memory-grid" id="memoryGrid">
-                    <!-- Grid preenchido via JavaScript -->
+                <div class="rpg-choices" id="rpgChoices">
+                    <!-- Preenchido via JavaScript -->
                 </div>
 
-                <div class="memory-controls">
-                    <button class="btn-memory reset" id="resetJogo">🔄 Novo Jogo</button>
+                <div class="rpg-log" id="rpgLog">
+                    <p>▶ Sua jornada científica começa agora...</p>
                 </div>
 
-                <div id="memoryMessage" class="memory-message"></div>
+                <div class="rpg-controls">
+                    <button class="btn-rpg" id="resetRPG">🔄 Reiniciar Jornada</button>
+                </div>
             </div>
         </section>
 
@@ -1262,7 +1348,7 @@
             <div class="footer-section">
                 <h3>Recursos</h3>
                 <p>🎯 Quiz interativo</p>
-                <p>🎮 Jogo da memória</p>
+                <p>🎮 RPG educativo</p>
                 <p>📱 Linha do tempo</p>
                 <p>🔬 Simulações</p>
             </div>
@@ -1504,116 +1590,162 @@
             quizResultado.innerHTML = '';
         });
 
-        // Jogo da Memória
-        const cards = [
-            { id: 1, icon: '🧪', name: 'Experimento' },
-            { id: 2, icon: '🦠', name: 'Micróbio' },
-            { id: 3, icon: '🔬', name: 'Microscópio' },
-            { id: 4, icon: '🧬', name: 'DNA' },
-            { id: 5, icon: '⚗️', name: 'Frasco' },
-            { id: 6, icon: '🐀', name: 'Rato' },
-            { id: 7, icon: '🪰', name: 'Mosca' },
-            { id: 8, icon: '🥩', name: 'Carne' }
+        // RPG
+        const rpgData = [
+            {
+                year: "400 a.C.",
+                icon: "🏛️",
+                scene: "Você está na Grécia Antiga. Aristóteles, o grande filósofo, afirma que a vida pode surgir espontaneamente. Ratos nascem de trapos sujos, moscas surgem da carne podre. Como você reage?",
+                choices: [
+                    { text: "Acreditar em Aristóteles - ele é a maior autoridade!", correct: false, feedback: "Você segue a crença popular. A abiogênese dominará a ciência por 2000 anos.", knowledge: 0 },
+                    { text: "Questionar - será que isso pode ser testado?", correct: true, feedback: "Você tem espírito científico! Mas sem experimentos, sua dúvida não prospera.", knowledge: 1 }
+                ]
+            },
+            {
+                year: "1668",
+                icon: "🪰",
+                scene: "Francesco Redi, um médico italiano, decide testar a geração espontânea. Ele coloca carne em potes: uns abertos, outros fechados. O que você faria?",
+                choices: [
+                    { text: "Abrir todos os potes - o ar é necessário para a vida", correct: false, feedback: "Os potes abertos criaram larvas, mas você não provou nada.", knowledge: 0 },
+                    { text: "Fechar alguns potes e observar a diferença", correct: true, feedback: "Excelente! Os potes fechados não tiveram larvas. Primeira evidência contra a abiogênese!", knowledge: 2 },
+                    { text: "Usar gaze em alguns potes - deixa o ar passar mas não as moscas", correct: true, feedback: "Genial! A gaze permite o ar mas impede moscas. Sem larvas! Experimento perfeito.", knowledge: 3 }
+                ]
+            },
+            {
+                year: "1745",
+                icon: "🧪",
+                scene: "John Needham ferve caldos nutritivos e os sela. Mesmo assim, microrganismos aparecem. Ele diz que a abiogênese está provada!",
+                choices: [
+                    { text: "Concordar com Needham - a ciência provou!", correct: false, feedback: "Você se engana. Needham não ferveu o suficiente para matar todos os micróbios.", knowledge: 0 },
+                    { text: "Questionar o método - será que ferveu tempo suficiente?", correct: true, feedback: "Bom questionamento! Spallanzani pensará o mesmo.", knowledge: 1 }
+                ]
+            },
+            {
+                year: "1768",
+                icon: "🔥",
+                scene: "Lazzaro Spallanzani repete o experimento de Needham, mas ferve por mais tempo e sela hermeticamente. Nenhum microrganismo aparece!",
+                choices: [
+                    { text: "Abrir um frasco e ver o que acontece", correct: true, feedback: "Ao abrir, micróbios do ar contaminam o caldo. A vida veio do ar, não da matéria!", knowledge: 2 },
+                    { text: "Manter tudo fechado - está provado!", correct: false, feedback: "Os defensores da abiogênese dizem que o aquecimento destruiu o 'princípio vital'.", knowledge: 0 }
+                ]
+            },
+            {
+                year: "1861",
+                icon: "🦢",
+                scene: "Louis Pasteur cria frascos com pescoço de cisne. O ar entra, mas micróbios ficam no gargalo. O caldo permanece estéril!",
+                choices: [
+                    { text: "Inclinar o frasco para o caldo tocar o gargalo", correct: true, feedback: "Sim! Ao tocar o gargalo, micróbios contaminam o caldo. A vida veio dos micróbios presos! Biogênese provada!", knowledge: 3 },
+                    { text: "Deixar como está - já está provado", correct: false, feedback: "Quase lá! Mas é preciso demonstrar que os micróbios estão vivos no gargalo.", knowledge: 0 },
+                    { text: "Quebrar o gargalo e expor ao ar", correct: true, feedback: "Também funciona! O caldo é contaminado. Pasteur vence o debate!", knowledge: 2 }
+                ]
+            }
         ];
 
-        let gameCards = [];
-        let flippedCards = [];
-        let matchedPairs = 0;
-        let moves = 0;
-        let lockBoard = false;
+        let currentRPGIndex = 0;
+        let rpgKnowledge = 0;
+        let rpgScore = 0;
+        let rpgLog = [];
 
-        const memoryGrid = document.getElementById('memoryGrid');
-        const movimentosSpan = document.getElementById('movimentos');
-        const paresSpan = document.getElementById('paresEncontrados');
-        const memoryMessage = document.getElementById('memoryMessage');
+        const playerName = document.getElementById('playerName');
+        const playerKnowledge = document.getElementById('playerKnowledge');
+        const playerScore = document.getElementById('playerScore');
+        const rpgYear = document.getElementById('rpgYear');
+        const sceneIcon = document.getElementById('sceneIcon');
+        const sceneText = document.getElementById('sceneText');
+        const rpgChoices = document.getElementById('rpgChoices');
+        const rpgLogDiv = document.getElementById('rpgLog');
+        const resetRPG = document.getElementById('resetRPG');
 
-        function initGame() {
-            // Duplicar cards e embaralhar
-            gameCards = [...cards, ...cards].map((card, index) => ({
-                ...card,
-                uniqueId: index,
-                matched: false
-            }));
+        function loadRPGScene() {
+            const scene = rpgData[currentRPGIndex];
+            rpgYear.textContent = scene.year;
+            sceneIcon.textContent = scene.icon;
+            sceneText.textContent = scene.scene;
+
+            let choicesHtml = '';
+            scene.choices.forEach((choice, index) => {
+                choicesHtml += `
+                    <div class="rpg-choice" onclick="makeChoice(${index})">
+                        ${choice.text}
+                    </div>
+                `;
+            });
+            rpgChoices.innerHTML = choicesHtml;
+
+            updateRPGStats();
+        }
+
+        window.makeChoice = function(choiceIndex) {
+            const scene = rpgData[currentRPGIndex];
+            const choice = scene.choices[choiceIndex];
             
-            // Embaralhar
-            for (let i = gameCards.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [gameCards[i], gameCards[j]] = [gameCards[j], gameCards[i]];
+            // Desabilitar escolhas
+            document.querySelectorAll('.rpg-choice').forEach(el => {
+                el.classList.add('disabled');
+            });
+
+            // Feedback visual
+            const choiceElements = document.querySelectorAll('.rpg-choice');
+            choiceElements[choiceIndex].classList.add(choice.correct ? 'correct' : 'wrong');
+            
+            // Se errou, mostrar a correta
+            if (!choice.correct) {
+                const correctIndex = scene.choices.findIndex(c => c.correct);
+                if (correctIndex !== -1) {
+                    choiceElements[correctIndex].classList.add('correct');
+                }
             }
 
-            flippedCards = [];
-            matchedPairs = 0;
-            moves = 0;
-            lockBoard = false;
-            updateStats();
-            renderGrid();
-            memoryMessage.innerHTML = '';
-        }
+            // Atualizar estatísticas
+            rpgKnowledge += choice.knowledge;
+            if (choice.correct) rpgScore++;
+            
+            // Adicionar ao log
+            const logEntry = document.createElement('p');
+            logEntry.textContent = `▶ ${choice.feedback}`;
+            rpgLogDiv.appendChild(logEntry);
+            rpgLogDiv.scrollTop = rpgLogDiv.scrollHeight;
 
-        function renderGrid() {
-            memoryGrid.innerHTML = gameCards.map((card, index) => `
-                <div class="memory-card ${card.matched ? 'matched' : ''} ${flippedCards.includes(index) ? 'flipped' : ''}" 
-                     onclick="flipCard(${index})">
-                    <div class="card-front">${card.icon}</div>
-                    <div class="card-back">❓</div>
-                </div>
-            `).join('');
-        }
-
-        window.flipCard = function(index) {
-            if (lockBoard) return;
-            if (flippedCards.includes(index)) return;
-            if (gameCards[index].matched) return;
-            if (flippedCards.length === 2) return;
-
-            flippedCards.push(index);
-            moves++;
-            updateStats();
-            renderGrid();
-
-            if (flippedCards.length === 2) {
-                checkMatch();
-            }
+            // Avançar para próxima cena ou finalizar
+            setTimeout(() => {
+                if (currentRPGIndex < rpgData.length - 1) {
+                    currentRPGIndex++;
+                    loadRPGScene();
+                } else {
+                    // Fim do jogo
+                    const finalMessage = rpgScore >= 4 ? 
+                        '🎉 PARABÉNS! Você se tornou um grande cientista e ajudou a provar a biogênese!' :
+                        '📚 Sua jornada termina. Reveja a história e tente novamente!';
+                    
+                    sceneText.textContent = finalMessage;
+                    rpgChoices.innerHTML = '';
+                    
+                    const finalLog = document.createElement('p');
+                    finalLog.textContent = `▶ Fim da jornada! Conhecimento: ${rpgKnowledge} | Acertos: ${rpgScore}/${rpgData.length}`;
+                    rpgLogDiv.appendChild(finalLog);
+                }
+                updateRPGStats();
+            }, 2000);
         };
 
-        function checkMatch() {
-            const [card1, card2] = flippedCards;
-            
-            if (gameCards[card1].id === gameCards[card2].id) {
-                // Par encontrado
-                gameCards[card1].matched = true;
-                gameCards[card2].matched = true;
-                matchedPairs++;
-                
-                flippedCards = [];
-                
-                if (matchedPairs === cards.length) {
-                    memoryMessage.innerHTML = '🎉 Parabéns! Você completou o jogo!';
-                }
-            } else {
-                // Não é par
-                lockBoard = true;
-                setTimeout(() => {
-                    flippedCards = [];
-                    renderGrid();
-                    lockBoard = false;
-                }, 1000);
-            }
-            
-            updateStats();
-            renderGrid();
+        function updateRPGStats() {
+            playerKnowledge.textContent = rpgKnowledge;
+            playerScore.textContent = rpgScore;
         }
 
-        function updateStats() {
-            movimentosSpan.textContent = moves;
-            paresSpan.textContent = `${matchedPairs}/${cards.length}`;
+        function resetRPGGame() {
+            currentRPGIndex = 0;
+            rpgKnowledge = 0;
+            rpgScore = 0;
+            rpgLogDiv.innerHTML = '<p>▶ Sua jornada científica começa agora...</p>';
+            loadRPGScene();
         }
 
-        document.getElementById('resetJogo').addEventListener('click', initGame);
+        resetRPG.addEventListener('click', resetRPGGame);
 
-        // Inicializar quiz e jogo
+        // Inicializar
         loadQuestion();
-        initGame();
+        loadRPGScene();
     </script>
 </body>
 </html>
